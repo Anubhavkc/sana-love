@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#120916">
+<title>For Sana ♡</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;min-height:100%;overflow-x:hidden}
+body{min-height:100svh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:white;background:radial-gradient(circle at 50% -10%,#ff4f91 0%,transparent 35%),linear-gradient(160deg,#100711,#29102f,#100711);display:flex;justify-content:center;align-items:center;padding:max(15px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left))}
+.app{width:100%;max-width:520px;padding:24px 18px 28px;border-radius:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);box-shadow:0 25px 80px rgba(0,0,0,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#intro{text-align:center}.bigHeart{font-size:76px;margin-bottom:12px;animation:heartbeat 1.2s infinite}@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}h1{font-size:30px;margin:0 0 10px}.introText{color:rgba(255,255,255,.72);line-height:1.6;font-size:15px;margin-bottom:25px}.mainButton,.copyButton,.restart{width:100%;min-height:58px;border:0;border-radius:18px;color:white;font-size:17px;font-weight:700;cursor:pointer}.mainButton{background:linear-gradient(135deg,#ff4f91,#ff79aa);box-shadow:0 10px 30px rgba(255,79,145,.25)}button:active{transform:scale(.97)}.hidden{display:none!important}.smallTitle{text-align:center;font-size:14px;color:rgba(255,255,255,.55)}.progress{width:100%;height:9px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden;margin:12px 0 25px}.progressFill{height:100%;width:0;background:linear-gradient(90deg,#ff4f91,#ffc1d8);transition:width .45s}.meterBox{margin-bottom:22px}.meterTop{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.6)}.meter{height:12px;margin-top:7px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.1)}.meterFill{width:5%;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff4f91,#ffb7d0);transition:width .5s}.question{font-size:21px;font-weight:750;line-height:1.45;margin-bottom:18px}.answer{width:100%;min-height:58px;padding:15px 16px;margin:8px 0;border-radius:17px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.075);color:white;font-size:16px;text-align:left;cursor:pointer;transition:transform .15s,background .15s}.answer:active{transform:scale(.965);background:rgba(255,79,145,.28)}.result{text-align:center}.resultHeart{font-size:70px;margin-bottom:8px}.result h2{font-size:28px;margin:5px 0}.infinity{font-size:64px;font-weight:900;color:#ff91ba;margin:12px 0}.finalMessage{font-size:16px;line-height:1.75;color:rgba(255,255,255,.88)}.summaryTitle,.feedbackTitle{text-align:left;margin-top:25px;font-size:18px}.summary{margin-top:10px;padding:15px;border-radius:17px;background:rgba(0,0,0,.18);text-align:left;font-size:14px;line-height:1.6;max-height:250px;overflow-y:auto}textarea{width:100%;min-height:135px;margin-top:10px;padding:15px;border:0;border-radius:17px;outline:none;resize:vertical;font-family:inherit;font-size:16px}.copyButton{margin-top:10px;background:#8256ff}.status{min-height:22px;margin-top:9px;text-align:center;font-size:13px;color:#ffb8d2}.restart{margin-top:12px;background:rgba(255,255,255,.1);font-size:15px}.small{margin-top:15px;text-align:center;color:rgba(255,255,255,.5);font-size:12px}
+@media(max-width:360px){.app{padding:20px 14px 23px}h1{font-size:26px}.question{font-size:19px}.answer{font-size:15px}}
+@media(orientation:landscape) and (max-height:500px){body{align-items:flex-start}.app{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<section id="intro">
+<div class="bigHeart">♡</div>
+<h1>Hey Princess</h1>
+<div class="introText">I made this little thing because apparently saying "I love you" isn't enough anymore.<br><br>So let's see how well you actually know me.</div>
+<button class="mainButton" onclick="startGame()">Start the little test ♡</button>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="smallTitle">Sana's very important investigation</div>
+<div class="progress"><div id="progressFill" class="progressFill"></div></div>
+<div class="meterBox">
+<div class="meterTop"><span>My love meter</span><span id="meterNumber">5%</span></div>
+<div class="meter"><div id="meterFill" class="meterFill"></div></div>
+</div>
+<div id="questionArea"></div>
+</section>
+
+<section id="result" class="result hidden">
+<div class="resultHeart">💗</div>
+<h2>Okay Princess...</h2>
+<div class="infinity">∞%</div>
+<div id="finalMessage" class="finalMessage"></div>
+<div class="summaryTitle">What you chose</div>
+<div id="summary" class="summary"></div>
+<div class="feedbackTitle">Now it's your turn...</div>
+<textarea id="feedback" placeholder="Tell me honestly what you think..."></textarea>
+<button class="copyButton" onclick="copyFeedback()">Copy my feedback</button>
+<div id="status" class="status"></div>
+<button class="restart" onclick="restart()">Play it again</button>
+<div class="small">Copy your feedback and send it to me.</div>
+</section>
+</div>
+
+<script>
+const questions=[
+{q:"What do you think I love most about you?",a:[["Your smile",10],["Your voice",15],["Your personality",20],["Literally everything",25]]},
+{q:"If you suddenly stopped texting me for a whole day, what would I do?",a:[["Nothing",5],["Miss you a little",15],["Check my phone constantly",25],["Overthink everything like crazy",30]]},
+{q:"What would I probably do if I could see you right now?",a:[["Annoy you",10],["Make you laugh",15],["Stare at you",20],["Give you the biggest hug",30]]},
+{q:"Who is more stubborn between us?",a:[["Definitely me",10],["Definitely you",20],["Both equally",25],["Badarni and Raxas somehow",30]]},
+{q:"If I had to choose between sleeping and talking to you...",a:[["Sleep obviously",5],["Depends",10],["Probably you",20],["Sleep can wait",30]]},
+{q:"How important do you think you are to me?",a:[["A little important",5],["Pretty important",15],["Very important",25],["I'm literally your Princess",30]]},
+{q:"Be honest... do you think I would give up easily on you?",a:[["Probably",5],["Maybe not",15],["Definitely not",25],["You already know the answer",30]]},
+{q:"Last one... what do you think happens when I see your name pop up?",a:[["Nothing special",5],["I smile",15],["I immediately check the message",25],["My whole mood changes",30]]}
+];
+let current=0,score=0,choices=[];
+function startGame(){document.getElementById("intro").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");showQuestion()}
+function showQuestion(){
+const item=questions[current];
+document.getElementById("progressFill").style.width=(current/questions.length*100)+"%";
+let html='<div class="question">'+item.q+'</div>';
+item.a.forEach((answer,index)=>{html+='<button class="answer" onclick="choose('+index+')">'+answer[0]+'</button>'});
+document.getElementById("questionArea").innerHTML=html
+}
+function choose(index){
+const item=questions[current],answer=item.a[index];
+score+=answer[1];choices.push({question:item.q,answer:answer[0]});current++;updateMeter();
+if(current>=questions.length)finish();else{showQuestion();window.scrollTo({top:0,behavior:"smooth"})}
+}
+function updateMeter(){
+let percent=Math.min(100,5+score/(questions.length*30)*95);
+document.getElementById("meterFill").style.width=percent+"%";
+document.getElementById("meterNumber").innerText=Math.round(percent)+"%"
+}
+function finish(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("result").classList.remove("hidden");
+document.getElementById("progressFill").style.width="100%";
+let message;
+if(score<120){message=`You might not realize it, but you're way more important to me than I probably tell you.<br><br>And honestly...<br>I don't think any percentage could properly measure it.`}
+else if(score<180){message=`Okayyy, you know me pretty well.<br><br>But my actual answer is still:<br><strong>way more than this little quiz can measure.</strong>`}
+else{message=`You already know me too well 😭<br><br>You're my Sana, my Princess, my favorite person to annoy, and someone I genuinely care about.<br><br>So yeah...<br><strong>∞% is probably still not enough.</strong><br><br>Badarni + Raxas approved.`}
+document.getElementById("finalMessage").innerHTML=message;
+let summary="";
+choices.forEach((item,index)=>{summary+="<strong>"+(index+1)+". "+item.question+"</strong><br>→ "+item.answer+"<br><br>"});
+document.getElementById("summary").innerHTML=summary;
+window.scrollTo({top:0,behavior:"smooth"})
+}
+function buildFeedback(){
+let text="SANA'S FEEDBACK\n\n";
+choices.forEach((item,index)=>{text+=(index+1)+". "+item.question+"\nAnswer: "+item.answer+"\n\n"});
+let message=document.getElementById("feedback").value.trim();
+text+="HER MESSAGE:\n"+(message||"[She didn't write a message]");
+return text
+}
+function copyFeedback(){
+const text=buildFeedback();
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>showStatus("✓ Copied! Paste it into Instagram.")).catch(()=>fallbackCopy(text))}else fallbackCopy(text)
+}
+function fallbackCopy(text){
+const box=document.createElement("textarea");
+box.value=text;box.style.position="fixed";box.style.left="-9999px";
+document.body.appendChild(box);box.focus();box.select();
+try{const success=document.execCommand("copy");showStatus(success?"✓ Copied! Paste it into Instagram.":"Copy failed. Please copy the text manually.")}catch(e){showStatus("Copy failed. Please copy the text manually.")}
+document.body.removeChild(box)
+}
+function showStatus(message){document.getElementById("status").innerText=message}
+function restart(){
+current=0;score=0;choices=[];
+document.getElementById("feedback").value="";
+document.getElementById("status").innerText="";
+document.getElementById("result").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+document.getElementById("meterFill").style.width="5%";
+document.getElementById("meterNumber").innerText="5%";
+showQuestion();window.scrollTo({top:0,behavior:"smooth"})
+}
+</script>
+</body>
+</html>
